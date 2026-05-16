@@ -8,6 +8,9 @@ export default function App() {
   const [mapel, setMapel] = useState("Matematika");
   const [level, setLevel] = useState("Mudah");
   const [soal, setSoal] = useState([]);
+  const [namaGuru, setNamaGuru] = useState("");
+  const [timer, setTimer] = useState(30);
+  const [nilai, setNilai] = useState(null);
 
   const essayTemplates = [
     "Jelaskan pengertian {materi}!",
@@ -138,6 +141,14 @@ Jawaban: ${item.jawaban}`;
 
         <input
           type="text"
+          placeholder="Nama Guru"
+          value={namaGuru}
+          onChange={(e) => setNamaGuru(e.target.value)}
+          style={styles.input}
+        />
+
+        <input
+          type="text"
           placeholder="Masukkan materi"
           value={materi}
           onChange={(e) => setMateri(e.target.value)}
@@ -203,17 +214,39 @@ Jawaban: ${item.jawaban}`;
         />
 
         <button onClick={generateSoal} style={styles.button}>
-          Buat Soal
+          🚀 Buat Soal AI
         </button>
 
         {soal.length > 0 && (
-          <button
-            onClick={downloadTxt}
-            style={styles.downloadButton}
-          >
-            Download Soal
-          </button>
+          <>
+            <button
+              onClick={downloadTxt}
+              style={styles.downloadButton}
+            >
+              📥 Download Soal
+            </button>
+            <button
+              onClick={() => setNilai(100)}
+              style={styles.button}
+            >
+              📝 Hitung Nilai
+            </button>
+          </>
         )}
+
+        <div style={styles.infoBox}>
+          <h3>📊 Informasi Ujian</h3>
+
+          <p>👨‍🏫 Guru: {namaGuru || "Belum diisi"}</p>
+
+          <p>📚 Mapel: {mapel}</p>
+
+          <p>🎯 Level: {level}</p>
+
+          <p>🏫 Kelas: {kelas}</p>
+
+          <p>⏱️ Timer: {timer} Menit</p>
+        </div>
 
         <div style={{ marginTop: 20 }}>
           {soal.map((item, index) => (
@@ -242,6 +275,12 @@ Jawaban: ${item.jawaban}`;
               <p>
                 <b>Kunci Jawaban:</b> {item.jawaban}
               </p>
+
+              {nilai && (
+                <p>
+                  <b>Nilai:</b> {nilai}
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -251,6 +290,14 @@ Jawaban: ${item.jawaban}`;
 }
 
 const styles = {
+  infoBox: {
+    backgroundColor: "#eff6ff",
+    padding: 20,
+    borderRadius: 15,
+    marginBottom: 20,
+    border: "1px solid #bfdbfe",
+  },
+
   headerGradient: {
     background: "linear-gradient(135deg, #2563eb, #7c3aed)",
     padding: 30,
